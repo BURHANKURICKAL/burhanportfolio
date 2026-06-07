@@ -1,115 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Burhan Kurickal | Executive Analytics Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Burhan Kurickal | Financial Intelligence Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff;color:#111;font-family:'Montserrat',sans-serif;scroll-behavior:smooth;}
-nav{background:#000;padding:15px;color:#fff;display:flex;justify-content:space-between;position:sticky;top:0}
-nav a{color:#fff;margin-left:20px;text-decoration:none;transition:.3s}
-nav a:hover{color:#00E5FF}
-.hero{text-align:center;padding:60px}
-.hero h1{font-family:'Playfair Display',serif;font-size:48px;margin-bottom:10px}
-.hero h2{font-family:'Playfair Display',serif;font-weight:400;color:#555;margin-bottom:15px}
-.hero p{max-width:600px;margin:auto;color:#333}
-.btn{padding:12px 25px;border-radius:25px;background:#000;color:#fff;font-weight:600;text-decoration:none;transition:.3s}
-.btn:hover{background:#00E5FF;color:#000}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:20px}
-.kpi{background:#eee;color:#111;padding:15px;border-radius:12px;text-align:center}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;padding:20px}
-.skill{background:#eee;color:#111;padding:15px;border-radius:12px;text-align:center}
-.report{margin:30px auto;max-width:1400px;transition:.35s;cursor:pointer;background:#f9f9f9;padding:20px;border-radius:16px}
-.report:hover{transform:scale(1.03);box-shadow:0 0 30px rgba(0,0,0,.2)}
-.report.expanded{position:fixed;inset:20px;z-index:999;background:#fff;overflow:auto;transform:none}
-canvas{width:100%!important;height:500px!important}
-.close{display:none}
-.expanded .close{display:block;float:right;background:#000;color:#fff;padding:5px 12px;border:none;border-radius:10px;cursor:pointer}
-.section-title{font-family:'Playfair Display',serif;font-size:36px;text-align:center;margin:50px 0;color:#000}
+:root{
+--bg:#050505;--panel:#101010;--panel2:#181818;
+--text:#f3f3f3;--muted:#9d9d9d;--line:#2a2a2a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;overflow-x:hidden}
+body::before{
+content:"";position:fixed;inset:0;
+background:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:50px 50px;
+animation:grid 20s linear infinite;
+pointer-events:none}
+@keyframes grid{from{transform:translateY(0)}to{transform:translateY(50px)}}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(60px,12vw,140px);line-height:.9}
+.hero p{letter-spacing:4px;color:var(--muted);margin:15px 0}
+.btn{display:inline-block;padding:14px 28px;border:1px solid #555;color:white;text-decoration:none}
+.section{padding:90px 8%}
+.title{font-family:"Playfair Display",serif;font-size:48px;margin-bottom:25px}
+.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.08);border-radius:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.kpi{padding:25px}.kpi h2{font-size:46px}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+.report{padding:25px;margin:20px 0;cursor:pointer;transition:.35s}
+.report:hover{transform:translateY(-8px) scale(1.01)}
+.modal{display:none;position:fixed;inset:0;background:#050505f5;z-index:1000;padding:30px}
+.modalbox{height:100%;padding:20px}
+.close{float:right;padding:10px 14px;background:#222;color:#fff;border:none}
+canvas{max-height:500px}
+.cursor{position:fixed;width:20px;height:20px;border:1px solid #aaa;border-radius:50%;pointer-events:none;z-index:9999}
 </style>
 </head>
 <body>
 
-<nav>
-<div>BURHAN KURICKAL</div>
-<div>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#experience">Experience</a>
-<a href="#reports">UAE Reports</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
+<div class="cursor" id="cursor"></div>
 
 <section class="hero">
-<img src="profile.jpg" alt="Burhan Kurickal" style="width:180px;height:180px;border-radius:50%;border:4px solid #000;margin-bottom:20px">
-<h1>Burhan Kurickal</h1>
-<h2>Finance | HR | ERP | Business Analytics</h2>
-<p>8+ Years UAE Experience in Accounting, HR & Analytics</p>
-<a class="btn" href="resume.docx" download>Download Resume</a>
-</section>
-
-<section id="about">
-<h2 class="section-title">About Me</h2>
-<div style="max-width:1000px;margin:auto;background:#f0f0f0;padding:20px;border-radius:12px;color:#111">
-Experienced Accountant and HR Analyst with UAE expertise in GL, AP/AR, VAT, ERP, Finance & HR Analytics.
+<div>
+<p>FINANCIAL INTELLIGENCE HUB</p>
+<h1>BURHAN<br>KURICKAL</h1>
+<p>ACCOUNTING • ERP • HR • ANALYTICS</p>
+<a class="btn" href="resume.pdf">DOWNLOAD RESUME</a>
 </div>
 </section>
 
-<section id="skills">
-<h2 class="section-title">Core Skills</h2>
-<div class="skills">
-<div class="skill">Financial Reporting</div>
-<div class="skill">VAT Compliance</div>
-<div class="skill">ERP Systems</div>
-<div class="skill">Power BI Analytics</div>
-<div class="skill">Payroll Management</div>
-<div class="skill">HR Analytics</div>
-<div class="skill">Recruitment Reporting</div>
-<div class="skill">Workforce Planning</div>
+<section class="section reveal">
+<div class="title">Executive Overview</div>
+<div class="kpis">
+<div class="glass kpi"><h2 data-target="8">0</h2><p>Years Experience</p></div>
+<div class="glass kpi"><h2 data-target="3">0</h2><p>Degrees</p></div>
+<div class="glass kpi"><h2 data-target="95">0</h2><p>VAT & Compliance</p></div>
+<div class="glass kpi"><h2 data-target="100">0</h2><p>Month-End Closings</p></div>
 </div>
 </section>
 
-<section id="experience">
-<h2 class="section-title">Professional Experience</h2>
-<div style="max-width:1000px;margin:auto;background:#f0f0f0;padding:20px;border-radius:12px;color:#111">
-<ul>
-<li><strong>Accountant – United Electronics, Abu Dhabi (2017–Present)</strong> – Full-cycle accounting, VAT, reporting, ERP operations.</li>
-<li><strong>Accounts General – FAJR AL HIND LLC, Sharjah (2011–2013)</strong> – Bookkeeping, payroll, vendor management, reporting.</li>
-<li><strong>Manager – Rubix, Kerala, India (2014–2017)</strong> – Daily operations, staff supervision, cost control.</li>
-</ul>
+<section class="section reveal">
+<div class="title">Capability Matrix</div>
+<div class="glass" style="padding:20px"><canvas id="radar"></canvas></div>
+</section>
+
+<section class="section reveal">
+<div class="title">Analytics Lab</div>
+
+<div class="glass report" onclick="openDash()">
+<h3>UAE Salary Reality Index</h3>
+<p>Click to open executive dashboard</p>
+</div>
+
+<div class="glass report">
+<h3>Rent Inflation Observatory</h3>
+<p>Premium analytics report</p>
+</div>
+
+<div class="glass report">
+<h3>HR Workforce Cost Analytics</h3>
+<p>People cost intelligence</p>
 </div>
 </section>
 
-<section id="reports">
-<h2 class="section-title">UAE Market Analytics Dashboard</h2>
-<div class="report" onclick="toggleExpand(this)"><button class="close">Close</button><h2>Report 1 - Salary Growth by Emirate</h2><canvas id="c1"></canvas></div>
-<div class="report" onclick="toggleExpand(this)"><button class="close">Close</button><h2>Report 2 - Rent Growth</h2><canvas id="c2"></canvas></div>
-<div class="report" onclick="toggleExpand(this)"><button class="close">Close</button><h2>Report 3 - Living Cost by Emirate</h2><canvas id="c3"></canvas></div>
-<div class="report" onclick="toggleExpand(this)"><button class="close">Close</button><h2>Report 4 - Salary vs Cost</h2><canvas id="c4"></canvas></div>
-<div class="report" onclick="toggleExpand(this)"><button class="close">Close</button><h2>Report 5 - Savings Pressure</h2><canvas id="c5"></canvas></div>
-<div class="report" onclick="toggleExpand(this)"><button class="close">Close</button><h2>Report 6 - HR Employee Cost Analysis</h2><canvas id="c6"></canvas></div>
-</section>
-
-<section id="contact">
-<h2 class="section-title">Contact</h2>
-<div style="max-width:1000px;margin:auto;background:#f0f0f0;padding:20px;border-radius:12px;color:#111">
-<p>Email: <a href="mailto:burhankurickal@gmail.com">burhankurickal@gmail.com</a></p>
-<p>Phone: +971 52 345 7972</p>
-<p>LinkedIn / WhatsApp links can be added here</p>
+<div class="modal" id="modal">
+<div class="glass modalbox">
+<button class="close" onclick="closeDash()">Close</button>
+<h2>Executive Dashboard</h2>
+<canvas id="main"></canvas>
 </div>
-</section>
+</div>
 
 <script>
-function toggleExpand(el){event.stopPropagation();el.classList.toggle('expanded');}
-const y=['2020','2021','2022','2023','2024','2025','2026'];
-new Chart(c1,{type:'line',data:{labels:y,datasets:[{label:'Salary Index',data:[100,101,102,103,104,105,106]}]}});
-new Chart(c2,{type:'line',data:{labels:y,datasets:[{label:'Rent Index',data:[100,104,110,118,126,135,145]}]}});
-new Chart(c3,{type:'bar',data:{labels:['AD','Dubai','Sharjah','Ajman','Fujairah','RAK','UAQ'],datasets:[{data:[145,155,130,120,118,122,115]}]}});
-new Chart(c4,{type:'bar',data:{labels:y,datasets:[{label:'Salary',data:[100,101,102,103,104,105,106]},{label:'Cost',data:[100,105,112,120,128,138,148]}]}});
-new Chart(c5,{type:'line',data:{labels:y,datasets:[{label:'Savings',data:[100,96,90,84,77,70,62]}]}});
-new Chart(c6,{type:'pie',data:{labels:['Salary','Housing','Medical','Transport','Benefits'],datasets:[{data:[40,25,10,15,10]}]}});
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+cursor.style.left=e.clientX+'px';
+cursor.style.top=e.clientY+'px';
+});
+
+new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting)e.target.classList.add('show');
+});
+}).observe(document.querySelectorAll('.reveal')[0]);
+
+document.querySelectorAll('.reveal').forEach(el=>{
+new IntersectionObserver(x=>{
+x.forEach(i=>{if(i.isIntersecting)i.target.classList.add('show')})
+}).observe(el);
+});
+
+document.querySelectorAll('[data-target]').forEach(c=>{
+let t=+c.dataset.target,n=0;
+let i=setInterval(()=>{
+n+=Math.ceil(t/40);
+if(n>=t){n=t;clearInterval(i)}
+c.textContent=n+(t>10?'%':'+');
+},40);
+});
+
+function openDash(){document.getElementById('modal').style.display='block'}
+function closeDash(){document.getElementById('modal').style.display='none'}
+
+new Chart(document.getElementById('radar'),{
+type:'radar',
+data:{labels:['Finance','Accounting','ERP','Excel','HR','Analytics','Leadership','Reporting'],
+datasets:[{data:[95,95,90,95,75,85,80,92]}]}
+});
+
+new Chart(document.getElementById('main'),{
+type:'line',
+data:{
+labels:['2020','2021','2022','2023','2024','2025','2026'],
+datasets:[
+{label:'Salary Index',data:[100,101,102,103,104,105,106]},
+{label:'Rent Index',data:[100,104,110,118,126,135,145]}
+]}
+});
 </script>
-</body></html>
+</body>
+</html>

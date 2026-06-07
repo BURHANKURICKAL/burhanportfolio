@@ -2,147 +2,98 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Burhan Kurickal | Financial Intelligence Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burhan Kurickal | Financial Intelligence Hub V9</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#050505;--panel:#101010;--panel2:#181818;
---text:#f3f3f3;--muted:#9d9d9d;--line:#2a2a2a;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;overflow-x:hidden}
-body::before{
-content:"";position:fixed;inset:0;
-background:
-linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-background-size:50px 50px;
-animation:grid 20s linear infinite;
-pointer-events:none}
-@keyframes grid{from{transform:translateY(0)}to{transform:translateY(50px)}}
-.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
-.hero h1{font-family:"Playfair Display",serif;font-size:clamp(60px,12vw,140px);line-height:.9}
-.hero p{letter-spacing:4px;color:var(--muted);margin:15px 0}
-.btn{display:inline-block;padding:14px 28px;border:1px solid #555;color:white;text-decoration:none}
-.section{padding:90px 8%}
-.title{font-family:"Playfair Display",serif;font-size:48px;margin-bottom:25px}
-.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(12px);
-border:1px solid rgba(255,255,255,.08);border-radius:22px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.kpi{padding:25px}.kpi h2{font-size:46px}
-.reveal{opacity:0;transform:translateY(40px);transition:1s}
-.reveal.show{opacity:1;transform:none}
-.report{padding:25px;margin:20px 0;cursor:pointer;transition:.35s}
-.report:hover{transform:translateY(-8px) scale(1.01)}
-.modal{display:none;position:fixed;inset:0;background:#050505f5;z-index:1000;padding:30px}
-.modalbox{height:100%;padding:20px}
-.close{float:right;padding:10px 14px;background:#222;color:#fff;border:none}
-canvas{max-height:500px}
-.cursor{position:fixed;width:20px;height:20px;border:1px solid #aaa;border-radius:50%;pointer-events:none;z-index:9999}
+:root{--bg:#050505;--card:#101010;--panel:#181818;--text:#f5f5f5;--muted:#aaa;--line:#2a2a2a;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.hero{height:90vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(60px,10vw,120px);line-height:.9;margin:0}
+.hero p{color:var(--muted);letter-spacing:4px}
+.section{padding:80px 8%}
+.title{font-family:'Playfair Display',serif;font-size:46px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.insight{background:var(--panel);padding:20px;border-radius:20px}
+canvas{max-height:320px}
+.btn{display:inline-block;padding:12px 24px;border:1px solid #555;color:white;text-decoration:none}
 </style>
 </head>
 <body>
-
-<div class="cursor" id="cursor"></div>
 
 <section class="hero">
 <div>
 <p>FINANCIAL INTELLIGENCE HUB</p>
 <h1>BURHAN<br>KURICKAL</h1>
-<p>ACCOUNTING • ERP • HR • ANALYTICS</p>
-<a class="btn" href="resume.pdf">DOWNLOAD RESUME</a>
+<p>ACCOUNTING • FINANCIAL REPORTING • ERP • BUSINESS INTELLIGENCE</p>
+<a class="btn" href="#">DOWNLOAD RESUME</a>
 </div>
 </section>
 
-<section class="section reveal">
-<div class="title">Executive Overview</div>
-<div class="kpis">
-<div class="glass kpi"><h2 data-target="8">0</h2><p>Years Experience</p></div>
-<div class="glass kpi"><h2 data-target="3">0</h2><p>Degrees</p></div>
-<div class="glass kpi"><h2 data-target="95">0</h2><p>VAT & Compliance</p></div>
-<div class="glass kpi"><h2 data-target="100">0</h2><p>Month-End Closings</p></div>
+<section class="section">
+<h2 class="title">Finance Excellence Scorecard</h2>
+<div class="grid">
+<div class="card"><canvas id="d1"></canvas></div>
+<div class="card"><canvas id="d2"></canvas></div>
+<div class="card"><canvas id="d3"></canvas></div>
 </div>
 </section>
 
-<section class="section reveal">
-<div class="title">Capability Matrix</div>
-<div class="glass" style="padding:20px"><canvas id="radar"></canvas></div>
-</section>
-
-<section class="section reveal">
-<div class="title">Analytics Lab</div>
-
-<div class="glass report" onclick="openDash()">
-<h3>UAE Salary Reality Index</h3>
-<p>Click to open executive dashboard</p>
-</div>
-
-<div class="glass report">
-<h3>Rent Inflation Observatory</h3>
-<p>Premium analytics report</p>
-</div>
-
-<div class="glass report">
-<h3>HR Workforce Cost Analytics</h3>
-<p>People cost intelligence</p>
+<section class="section">
+<h2 class="title">UAE Market Intelligence Center</h2>
+<div class="grid">
+<div class="card"><canvas id="d4"></canvas></div>
+<div class="card"><canvas id="d5"></canvas></div>
+<div class="card"><canvas id="d6"></canvas></div>
 </div>
 </section>
 
-<div class="modal" id="modal">
-<div class="glass modalbox">
-<button class="close" onclick="closeDash()">Close</button>
-<h2>Executive Dashboard</h2>
-<canvas id="main"></canvas>
+<section class="section">
+<h2 class="title">Executive Trend Analysis</h2>
+<div class="grid">
+<div class="card"><canvas id="l1"></canvas></div>
+<div class="card"><canvas id="l2"></canvas></div>
 </div>
+</section>
+
+<section class="section">
+<h2 class="title">Executive Insights</h2>
+<div class="grid">
+<div class="insight"><h3>Rent Pressure Index</h3><p>Rent Growth +45% vs Salary Growth +6%</p><h2>HIGH</h2></div>
+<div class="insight"><h3>Savings Erosion</h3><p>Living costs outpaced salary increases.</p><h2>MEDIUM-HIGH</h2></div>
+<div class="insight"><h3>Workforce Cost</h3><p>Housing and salary remain the largest cost drivers.</p><h2>WATCH</h2></div>
 </div>
+</section>
 
 <script>
-const cursor=document.getElementById('cursor');
-document.addEventListener('mousemove',e=>{
-cursor.style.left=e.clientX+'px';
-cursor.style.top=e.clientY+'px';
+function donut(id,label,val){
+new Chart(document.getElementById(id),{
+type:'doughnut',
+data:{labels:[label,'Remaining'],datasets:[{data:[val,100-val]}]},
+options:{plugins:{legend:{display:false},title:{display:true,text:label+' '+val+'%'}}}
 });
+}
+donut('d1','VAT Compliance',95);
+donut('d2','Financial Reporting',95);
+donut('d3','ERP Systems',90);
 
-new IntersectionObserver(entries=>{
-entries.forEach(e=>{
-if(e.isIntersecting)e.target.classList.add('show');
-});
-}).observe(document.querySelectorAll('.reveal')[0]);
+donut('d4','Expense Breakdown',78);
+donut('d5','Salary Utilization',85);
+donut('d6','Employee Cost',72);
 
-document.querySelectorAll('.reveal').forEach(el=>{
-new IntersectionObserver(x=>{
-x.forEach(i=>{if(i.isIntersecting)i.target.classList.add('show')})
-}).observe(el);
-});
-
-document.querySelectorAll('[data-target]').forEach(c=>{
-let t=+c.dataset.target,n=0;
-let i=setInterval(()=>{
-n+=Math.ceil(t/40);
-if(n>=t){n=t;clearInterval(i)}
-c.textContent=n+(t>10?'%':'+');
-},40);
-});
-
-function openDash(){document.getElementById('modal').style.display='block'}
-function closeDash(){document.getElementById('modal').style.display='none'}
-
-new Chart(document.getElementById('radar'),{
-type:'radar',
-data:{labels:['Finance','Accounting','ERP','Excel','HR','Analytics','Leadership','Reporting'],
-datasets:[{data:[95,95,90,95,75,85,80,92]}]}
-});
-
-new Chart(document.getElementById('main'),{
+new Chart(document.getElementById('l1'),{
 type:'line',
-data:{
-labels:['2020','2021','2022','2023','2024','2025','2026'],
-datasets:[
-{label:'Salary Index',data:[100,101,102,103,104,105,106]},
-{label:'Rent Index',data:[100,104,110,118,126,135,145]}
-]}
+data:{labels:['2020','2021','2022','2023','2024','2025','2026'],
+datasets:[{label:'Rent Index',data:[100,104,110,118,126,135,145]}]}
+});
+
+new Chart(document.getElementById('l2'),{
+type:'line',
+data:{labels:['2020','2021','2022','2023','2024','2025','2026'],
+datasets:[{label:'Salary Index',data:[100,101,102,103,104,105,106]}]}
 });
 </script>
 </body>

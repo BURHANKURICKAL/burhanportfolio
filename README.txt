@@ -1,0 +1,1 @@
+GitHub-ready starter package. Replace resume.pdf and add profile.jpg.
